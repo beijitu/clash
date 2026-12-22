@@ -436,7 +436,7 @@ rules:
   - GEOSITE,spotify,Spotify
   - GEOSITE,pixiv,Pixiv
   # Steam：走内置 Geo 数据库 geosite.dat（不是 rule-providers 远程规则集）
-  # 规则从上往下匹配，先命中的立刻生效、后面的不再看：
+  # 规则从上往下匹配，先命中的立刻生效、后面的不再看
   # steam@cn 那批（尤其下载/CDN）国内直连最快，走代理反而慢、还耗流量，所以 DESIGN 成 DIRECT；
   # 其余 Steam（社区、部分商店页面等）才交给 Steam 组走代理。
   # steam@cn：Steam 中国可直连的那批域名（含 steamserver 等），命中直接 DIRECT，不经过 Steam 分组
