@@ -416,19 +416,34 @@ rule-providers!:
 # ------------------------------------------------------------
 rules:
   # ============================================================
+  # 局域网 / 保留地址直连（置顶 + no-resolve：不触发 DNS 解析，命中即直连）
+  # ============================================================
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+
+  # ============================================================
   # 原配置规则
   # ============================================================
   - RULE-SET,AWAvenue-Ads,广告拦截
   - GEOSITE,category-scholar-!cn,学术
   - GEOSITE,category-ai-!cn,境外AI
+  # apple-cn / google-cn 是 apple / google 的子集，必须排在父规则之前，否则永远不会命中。
+  # 这两个列表是“中国大陆可直连”的 Apple / Google 域名（apps.apple.com、mzstatic、google.cn 等），默认 DIRECT；
+  # 想走代理把它们改成 Apple / Google 即可。
+  - GEOSITE,apple-cn,DIRECT
   - GEOSITE,apple,Apple
-  - GEOSITE,apple-cn,Apple
+  - GEOSITE,google-cn,DIRECT
+  - GEOSITE,google,Google
   - GEOSITE,ehentai,ehentai
   - GEOSITE,github,Github
   - GEOSITE,twitter,Twitter
   - GEOSITE,youtube,YouTube
-  - GEOSITE,google,Google
-  - GEOSITE,google-cn,Google
   - GEOSITE,telegram,Telegram
   - GEOSITE,netflix,NETFLIX
   - GEOSITE,tiktok,TikTok
@@ -436,12 +451,12 @@ rules:
   - GEOSITE,spotify,Spotify
   - GEOSITE,pixiv,Pixiv
   # Steam：走内置 Geo 数据库 geosite.dat（不是 rule-providers 远程规则集）
-  # 规则从上往下匹配，先命中的立刻生效、后面的不再看
-  # steam@cn 那批（尤其下载/CDN）国内直连最快，走代理反而慢、还耗流量，所以 DESIGN 成 DIRECT；
+  # 规则从上往下匹配，先命中的立刻生效、后面的不再看：
+  # steam@cn 那批（尤其下载/CDN）国内直连最快，走代理慢还耗流量，所以 DESIGN 成 DIRECT；
   # 其余 Steam（社区、部分商店页面等）才交给 Steam 组走代理。
-  # steam@cn：Steam 中国可直连的那批域名（含 steamserver 等），命中直接 DIRECT，不经过 Steam 分组
-  # steam：其余 Steam 域名，命中进 Steam 分组（Steam 组当前指向「节点选择」）
-  # 因为 steam@cn 排在前面且是 steam 的子集，Steam 实际一直是直连；想让 Steam 走代理，把下面 DIRECT 改成 Steam 即可
+  # 注意：steam@cn 只是 steam 的一小部分（当前 geosite 数据里 19 / 61 条），
+  # 所以“下载/CDN 类直连、社区/商店等其余 Steam 走代理”是生效的，并非全部直连。
+  # 想让 Steam 走代理，把下面 DIRECT 改成 Steam 即可
   - GEOSITE,steam@cn,DIRECT
   - GEOSITE,steam,Steam
   - GEOSITE,onedrive,OneDrive
@@ -455,8 +470,8 @@ rules:
   - RULE-SET,instagram,Instagram
   - RULE-SET,reddit,Reddit
   - RULE-SET,pinterest,Pinterest
-  # Yahoo 暂无稳定的远程规则集，用内置域名规则兜底
-  - DOMAIN-KEYWORD,yahoo,Yahoo
+  # Yahoo：geosite.dat 自带 yahoo 分类（比 DOMAIN-KEYWORD,yahoo 更精确，不会误伤含 yahoo 字样的其它域名）
+  - GEOSITE,yahoo,Yahoo
   - DOMAIN-SUFFIX,yimg.com,Yahoo
   - RULE-SET,battle,Battle.net
   - RULE-SET,pikpak,PikPak
@@ -481,9 +496,5 @@ rules:
   - GEOIP,twitter,Twitter
   - GEOSITE,CN,国内
   - GEOIP,CN,国内
-  - IP-CIDR,10.0.0.0/8,DIRECT
-  - IP-CIDR,172.16.0.0/12,DIRECT
-  - IP-CIDR,192.168.0.0/16,DIRECT
-  - IP-CIDR,100.64.0.0/10,DIRECT
-  - IP-CIDR,127.0.0.0/8,DIRECT
   - MATCH,其他
+
