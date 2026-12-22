@@ -86,32 +86,32 @@ proxy-groups:
   # 地区分组
   - name: 香港
     <<: *use
-    filter: "(?i)港|hk|hongkong|hong kong"
+    filter: '(?i)🇭🇰|香港|港|\bhk\b|hongkong|hong kong'
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Hong_Kong.png"
 
   - name: 台湾
     <<: *use
-    filter: "(?i)台|tw|taiwan"
+    filter: '(?i)🇹🇼|台湾|台|taiwan|\btw\b'
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Taiwan.png"
 
   - name: 日本
     <<: *use
-    filter: "(?i)日本|jp|japan"
+    filter: '(?i)🇯🇵|日本|japan|\bjp\b'
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Japan.png"
 
   - name: 新加坡
     <<: *use
-    filter: "(?i)新加坡|狮城|sg|singapore"
+    filter: '(?i)🇸🇬|新加坡|狮城|singapore|\bsg\b'
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Singapore.png"
 
   - name: 美国
     <<: *use
-    filter: "(?i)美|us|unitedstates|united states"
+    filter: '(?i)🇺🇸|美国|美西|美东|美|united ?states|\bus\b'
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/United_States.png"
 
   - name: 其它地区
     <<: *use
-    filter: "(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇸🇬|🇨🇳|港|hk|hongkong|台|tw|taiwan|日|jp|japan|新|sg|singapore|美|us|unitedstates)).*"
+    filter: '(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇸🇬|🇹🇼|香港|港|hongkong|hong kong|\bhk\b|台湾|台|taiwan|\btw\b|日本|日|japan|\bjp\b|新加坡|狮城|singapore|\bsg\b|美国|美西|美东|美|united ?states|\bus\b)).*'
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/World_Map.png"
 
   # ============================================================
@@ -322,91 +322,91 @@ rule-providers!:
     behavior: classical
     format: yaml
     path: ./rule_provider/wikipedia.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Wikipedia/Wikipedia.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Wikipedia/Wikipedia.yaml"
     interval: 86400
   twitch:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/twitch.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitch/Twitch.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitch/Twitch.yaml"
     interval: 86400
   instagram:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/instagram.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Instagram/Instagram.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Instagram/Instagram.yaml"
     interval: 86400
   reddit:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/reddit.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Reddit/Reddit.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Reddit/Reddit.yaml"
     interval: 86400
   pinterest:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/pinterest.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pinterest/Pinterest.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pinterest/Pinterest.yaml"
     interval: 86400
   battle:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/battle.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Battle/Battle.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Battle/Battle.yaml"
     interval: 86400
   pikpak:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/pikpak.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PikPak/PikPak.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PikPak/PikPak.yaml"
     interval: 86400
   zhihu:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/zhihu.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Zhihu/Zhihu.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Zhihu/Zhihu.yaml"
     interval: 86400
   tieba:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/tieba.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BaiDuTieBa/BaiDuTieBa.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BaiDuTieBa/BaiDuTieBa.yaml"
     interval: 86400
   xiaohongshu:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/xiaohongshu.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/XiaoHongShu/XiaoHongShu.yaml"
     interval: 86400
   weibo:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/weibo.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Weibo/Weibo.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Weibo/Weibo.yaml"
     interval: 86400
   bilibili:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/bilibili.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml"
     interval: 86400
   douyin:
     type: http
     behavior: classical
     format: yaml
     path: ./rule_provider/douyin.yaml
-    url: "https://ghfast.top/https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouYin/DouYin.yaml"
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DouYin/DouYin.yaml"
     interval: 86400
 
 # ------------------------------------------------------------
